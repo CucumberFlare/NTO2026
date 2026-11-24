@@ -19,7 +19,7 @@ public class s_dayNight : MonoBehaviour
     }
 
     private Coroutine currentTransition;
-    public void Setday()
+    public void SetDay()
     {
         StartColorTransition(dayColor);
     }

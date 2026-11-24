@@ -5,9 +5,7 @@ public class s_PatientData : ScriptableObject
 {
     public string patientName;
     public bool isNightPatient;
-
-    public Sprite sickSprite;
-    public Sprite healthySprite;
+    public Sprite patientSprite;
 
     [TextArea(2, 5)]
     public string sickText;
