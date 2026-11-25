@@ -6,6 +6,8 @@ public class s_PatientData : ScriptableObject
     public string patientName;
     public bool isNightPatient;
     public Sprite patientSprite;
+    [SerializeField] public AudioClip PatientSound;
+    [SerializeField] public AudioClip SuccessSound;
 
     [TextArea(2, 5)]
     public string sickText;
@@ -17,9 +19,13 @@ public class s_PatientData : ScriptableObject
     public string failText;
 
     public string DiseaseName;
-    public string ItemName;
+    public string ItemID;
+
     public bool isRareRequired;
+    public bool givesRareItem;
 
     public int Coins = 10;
     public int rewardReputation = 5;
+
+    
 }

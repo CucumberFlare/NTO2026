@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::s_PatientData
   patientName: "\u0423\u0442\u043A\u0430"
   isNightPatient: 0
-  sickSprite: {fileID: 0}
-  healthySprite: {fileID: 0}
-  sickText: 
+  patientSprite: {fileID: 6791674340955146513, guid: 04f5c2f1b8ea5074ca9981ea60f4828a, type: 3}
+  PatientSound: {fileID: 0}
+  SuccessSound: {fileID: 0}
+  sickText: "\u041F\u0440\u0438\u0432\u0435\u0442! \u0423 \u043C\u0435\u043D\u044F \u0442\u0430\u043A \u0431\u043E\u043B\u0438\u0442"
   hintText: 
   successText: 
   failText: 

@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Deer
   m_EditorClassIdentifier: Assembly-CSharp::s_PatientData
   patientName: "\u041E\u043B\u0435\u043D\u044C"
-  isNightPatient: 0
-  sickSprite: {fileID: 0}
-  healthySprite: {fileID: 0}
-  sickText: 
+  isNightPatient: 1
+  patientSprite: {fileID: 7328276687055667483, guid: b1e612ed22d38fd4ab8edd6318caa476, type: 3}
+  PatientSound: {fileID: 0}
+  SuccessSound: {fileID: 0}
+  sickText: "\u041C\u043D\u0435 \u043E\u0447\u0435\u043D\u044C"
   hintText: 
   successText: 
   failText: 
   DiseaseName: 
-  ItemName: 
+  ItemName: knife
   isRareRequired: 0
   Coins: 10
   rewardReputation: 5
