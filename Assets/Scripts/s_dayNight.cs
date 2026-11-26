@@ -12,16 +12,20 @@ public class s_dayNight : MonoBehaviour
     private Coroutine currentTransition;
     public void SetDay()
     {
-        if (overlayImage != null)
-            overlayImage.color = dayColor;
+        StartTransition(dayColor);
     }
     
     public void SetNight()
     {
-        if (overlayImage != null)
-            overlayImage.color = nightColor;
+        StartTransition(nightColor);
     }
 
+    private void StartTransition(Color targetColor)
+    {
+        if (overlayImage == null) return;
+        if (currentTransition != null) StopCoroutine(currentTransition);
+        currentTransition = StartCoroutine(ChangeColorRoutine(targetColor));
+    }
     private IEnumerator ChangeColorRoutine(Color targetColor)
     {
         Color startColor = overlayImage.color;
