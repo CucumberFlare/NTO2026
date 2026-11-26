@@ -6,6 +6,15 @@ using UnityEngine.UI;
 
 public class s_ClinicManager : MonoBehaviour
 {
+    public Animator fadeAnimator;
+
+    private List<string> remainingItems = new List<string>();
+    public GameObject eventsPanel;
+    public TextMeshProUGUI eventsText;
+
+    private int dailyCuredCount = 0;
+    private int dailyTotalCount = 0;
+
     public TextMeshProUGUI dayText;
     public RectTransform dayNightFrame;
     public RectTransform Day;
@@ -15,14 +24,12 @@ public class s_ClinicManager : MonoBehaviour
     public Sprite openWindowSprite;
     public Sprite closeWindowSprite;
 
-
     private List<s_PatientData> dailyPatients;
     public s_gameManager gameManager;
     public SpriteRenderer patientSprite;
 
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
-
     public AudioSource audioSource;
 
     public List<s_PatientData> day1Patients;
@@ -35,7 +42,6 @@ public class s_ClinicManager : MonoBehaviour
     public GameObject rareItem;
 
     private int currentIndex = 0;
-
     private s_PatientData currentPatient;
     public s_dayNight dayNightManager;
 
@@ -53,7 +59,7 @@ public class s_ClinicManager : MonoBehaviour
         StartDayShift(1);
     }
 
-    private void UpdateHUD ()
+    private void UpdateHUD()
     {
         if (isNightShift)
         {
@@ -75,8 +81,11 @@ public class s_ClinicManager : MonoBehaviour
 
     private void StartDayShift(int day)
     {
-        UpdateHUD();
+        dailyCuredCount = 0;
+        dailyTotalCount = 0;
+        if (eventsPanel != null) eventsPanel.SetActive(false);
 
+        UpdateHUD();
         currentIndex = 0;
 
         if (day == 1) dailyPatients = day1Patients;
@@ -91,15 +100,17 @@ public class s_ClinicManager : MonoBehaviour
 
     private void StartNightShift()
     {
-        UpdateHUD();
+        dailyCuredCount = 0;
+        dailyTotalCount = 0;
+        if (eventsPanel != null) eventsPanel.SetActive(false);
 
+        UpdateHUD();
         currentIndex = 0;
         dailyPatients = nightPatients;
 
         if (dayNightManager != null) dayNightManager.SetNight();
         ShowPatient();
     }
-
 
     private void ShowPatient()
     {
@@ -108,12 +119,20 @@ public class s_ClinicManager : MonoBehaviour
         if (dailyPatients == null || currentIndex >= dailyPatients.Count)
         {
             patientSprite.gameObject.SetActive(false);
-            onShiftEnded();
+            if (dailyPatients == null || currentIndex >= dailyPatients.Count)
+            {
+                patientSprite.gameObject.SetActive(false);
+                StartCoroutine(EndShiftRoutine());
+                return;
+            }
+
             return;
         }
 
         currentPatient = dailyPatients[currentIndex];
+        remainingItems = new List<string>(currentPatient.requiredItems);
         totalPatients++;
+        dailyTotalCount++;
         isSecondChance = false;
         canTreat = true;
 
@@ -130,24 +149,59 @@ public class s_ClinicManager : MonoBehaviour
         }
     }
 
+    private IEnumerator EndShiftRoutine()
+    {
+        if (eventsPanel != null)
+        {
+            eventsPanel.SetActive(true);
+            if (eventsText != null)
+            {
+                eventsText.text = dailyCuredCount + "/" + dailyTotalCount;
+            }
+        }
+
+        yield return new WaitForSeconds(2.5f);
+
+        if (fadeAnimator != null)
+        {
+            fadeAnimator.SetTrigger("StartFade");
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        onShiftEnded();
+    }
+
     public void ApplyTreatment(string selectedItem)
     {
         if (!canTreat || currentPatient == null) return;
 
-        if (selectedItem == currentPatient.ItemID)
+        if (remainingItems.Contains(selectedItem))
         {
-            canTreat = false;
-            if (selectedItem == currentPatient.ItemID)
+            remainingItems.Remove(selectedItem);
+
+            if (remainingItems.Count == 0)
             {
                 canTreat = false;
                 curedPatients++;
+                dailyCuredCount++;
                 dialogueText.text = currentPatient.successText;
+
+                if (currentPatient.givesRareItem && rareItem != null)
+                {
+                    rareItem.SetActive(true);
+                }
+
+                if (audioSource != null && currentPatient.SuccessSound != null)
+                {
+                    audioSource.PlayOneShot(currentPatient.SuccessSound);
+                }
 
                 StartCoroutine(NextPatientRoutine());
             }
-            dialogueText.text = currentPatient.successText;
-
-            StartCoroutine(NextPatientRoutine());
+            else
+            {
+                dialogueText.text = "Отлично, это помогло! Что нужно применить ещё?";
+            }
         }
         else
         {
@@ -165,19 +219,7 @@ public class s_ClinicManager : MonoBehaviour
                 StartCoroutine(NextPatientRoutine());
             }
         }
-
-        if (currentPatient.givesRareItem && rareItem != null)
-        {
-            rareItem.SetActive(true);
-        }
-
-        if (audioSource != null && currentPatient.SuccessSound != null)
-        {
-            audioSource.PlayOneShot(currentPatient.SuccessSound);
-        }
-        StartCoroutine(NextPatientRoutine());
     }
-
 
     private IEnumerator NextPatientRoutine()
     {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "NewPatient", menuName = "NewPatient")]
 public class s_PatientData : ScriptableObject
@@ -18,9 +19,7 @@ public class s_PatientData : ScriptableObject
     [TextArea(2, 5)]
     public string failText;
 
-    public string DiseaseName;
-    public string ItemID;
-
+    public List<string> requiredItems;
     public bool isRareRequired;
     public bool givesRareItem;
 

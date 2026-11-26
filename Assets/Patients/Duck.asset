@@ -15,14 +15,14 @@ MonoBehaviour:
   patientName: "\u0423\u0442\u043A\u0430"
   isNightPatient: 0
   patientSprite: {fileID: 6791674340955146513, guid: 04f5c2f1b8ea5074ca9981ea60f4828a, type: 3}
-  PatientSound: {fileID: 0}
-  SuccessSound: {fileID: 0}
-  sickText: "\u041F\u0440\u0438\u0432\u0435\u0442! \u0423 \u043C\u0435\u043D\u044F \u0442\u0430\u043A \u0431\u043E\u043B\u0438\u0442"
+  PatientSound: {fileID: 8300000, guid: 5b11724ea4ce38042960926e21a3b222, type: 3}
+  SuccessSound: {fileID: 8300000, guid: 0dde1e6959c1fc840b48ac7a55252aeb, type: 3}
+  sickText: "\u041F\u0440\u0438\u0432\u0435\u0442! \u0423 \u043C\u0435\u043D\u044F \u0442\u0430\u043A \u0431\u043E\u043B\u0438\u0442 "
   hintText: 
   successText: 
   failText: 
-  DiseaseName: 
-  ItemName: 
+  requiredItems: []
   isRareRequired: 0
+  givesRareItem: 0
   Coins: 10
   rewardReputation: 5

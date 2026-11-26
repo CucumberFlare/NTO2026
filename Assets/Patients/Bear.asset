@@ -15,14 +15,14 @@ MonoBehaviour:
   patientName: "\u041C\u0435\u0434\u0432\u0435\u0434\u044C"
   isNightPatient: 0
   patientSprite: {fileID: -8591593373726609813, guid: 73bf4a2693245124a96cd4a5e6fdd6e1, type: 3}
-  PatientSound: {fileID: 0}
-  SuccessSound: {fileID: 0}
-  sickText: "\u041E\u0439, \u043C\u043D\u0435 \u043F\u043B\u043E\u0445\u043E \u0438\u0437-\u0437\u0430 \u0442\u043E\u0433\u043E, \u0447\u0442\u043E"
+  PatientSound: {fileID: 8300000, guid: 5b11724ea4ce38042960926e21a3b222, type: 3}
+  SuccessSound: {fileID: 8300000, guid: 0dde1e6959c1fc840b48ac7a55252aeb, type: 3}
+  sickText: "\u0423 \u043C\u0435\u043D\u044F \u0431\u043E\u043B\u0438\u0442 \u0436\u0438\u0432\u043E\u0442"
   hintText: 
-  successText: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E \u0447\u0442\u043E \u0432\u044B\u043B\u0435\u0447\u0438\u043B \u043C\u0435\u043D\u044F!"
+  successText: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E, \u0414\u043E\u043A\u0442\u043E\u0440!"
   failText: 
-  DiseaseName: 
-  ItemID: tea
+  requiredItems:
+  - grass
   isRareRequired: 0
   givesRareItem: 0
   Coins: 10
