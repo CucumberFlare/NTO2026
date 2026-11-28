@@ -3,8 +3,8 @@ guid: 707f5a2c0a8fd9648ad7c0f6b2bb4ca9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8505216094260983700
-    second: photo_2026-11-26_19-27-00-Photoroom_0
+      213: -4528846894407928393
+    second: almanach_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: photo_2026-11-26_19-27-00-Photoroom_0
+      name: almanach_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c6883ab560767f980800000000000000
-      internalID: -8505216094260983700
+      spriteID: 7b53fa09ebd4621c0800000000000000
+      internalID: -4528846894407928393
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      photo_2026-11-26_19-27-00-Photoroom_0: -8505216094260983700
+      almanach_0: -4528846894407928393
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
