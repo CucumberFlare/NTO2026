@@ -56,10 +56,13 @@ public class s_ClinicManager : MonoBehaviour
     private void Start()
     {
         if (rareItem != null) rareItem.SetActive(false);
-        StartDayShift(1);
+        {
+            StartDayShift(1);
+        }
+        
     }
 
-    private void UpdateHUD()
+private void UpdateHUD()
     {
         if (isNightShift)
         {
