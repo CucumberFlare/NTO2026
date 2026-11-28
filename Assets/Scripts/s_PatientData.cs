@@ -22,9 +22,4 @@ public class s_PatientData : ScriptableObject
     public List<string> requiredItems;
     public bool isRareRequired;
     public bool givesRareItem;
-
-    public int Coins = 10;
-    public int rewardReputation = 5;
-
-    
 }

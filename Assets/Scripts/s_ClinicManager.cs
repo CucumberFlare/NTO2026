@@ -6,8 +6,6 @@ using UnityEngine.UI;
 
 public class s_ClinicManager : MonoBehaviour
 {
-    public Animator fadeAnimator;
-
     private List<string> remainingItems = new List<string>();
     public GameObject eventsPanel;
     public TextMeshProUGUI eventsText;
@@ -31,6 +29,7 @@ public class s_ClinicManager : MonoBehaviour
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
     public AudioSource audioSource;
+    public AudioClip failSound;
 
     public List<s_PatientData> day1Patients;
     public List<s_PatientData> day2Patients;
@@ -40,6 +39,7 @@ public class s_ClinicManager : MonoBehaviour
     public List<s_PatientData> day5Patients;
 
     public GameObject rareItem;
+    public Animator fadeAnimator;
 
     private int currentIndex = 0;
     private s_PatientData currentPatient;
@@ -119,17 +119,18 @@ public class s_ClinicManager : MonoBehaviour
         if (dailyPatients == null || currentIndex >= dailyPatients.Count)
         {
             patientSprite.gameObject.SetActive(false);
-            if (dailyPatients == null || currentIndex >= dailyPatients.Count)
-            {
-                patientSprite.gameObject.SetActive(false);
-                StartCoroutine(EndShiftRoutine());
-                return;
-            }
-
+            StartCoroutine(EndShiftRoutine());
             return;
         }
 
         currentPatient = dailyPatients[currentIndex];
+        if (currentPatient == null)
+        {
+            currentIndex++;
+            ShowPatient();
+            return;
+        }
+
         remainingItems = new List<string>(currentPatient.requiredItems);
         totalPatients++;
         dailyTotalCount++;
@@ -164,9 +165,12 @@ public class s_ClinicManager : MonoBehaviour
 
         if (fadeAnimator != null)
         {
+            fadeAnimator.ResetTrigger("StartFade");
             fadeAnimator.SetTrigger("StartFade");
             yield return new WaitForSeconds(0.5f);
         }
+
+        if (eventsPanel != null) eventsPanel.SetActive(false);
 
         onShiftEnded();
     }
@@ -205,6 +209,11 @@ public class s_ClinicManager : MonoBehaviour
         }
         else
         {
+            if (audioSource != null && failSound != null)
+            {
+                audioSource.PlayOneShot(failSound);
+            }
+
             if (!isSecondChance)
             {
                 isSecondChance = true;
@@ -223,10 +232,17 @@ public class s_ClinicManager : MonoBehaviour
 
     private IEnumerator NextPatientRoutine()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(2.5f);
+
+        patientSprite.gameObject.SetActive(false);
+        if (_Window != null) _Window.sprite = closeWindowSprite;
+
+        yield return new WaitForSeconds(1.5f);
+
         currentIndex++;
         ShowPatient();
     }
+
 
     public void onShiftEnded()
     {
