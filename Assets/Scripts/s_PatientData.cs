@@ -20,6 +20,5 @@ public class s_PatientData : ScriptableObject
     public string failText;
 
     public List<string> requiredItems;
-    public bool isRareRequired;
     public bool givesRareItem;
 }

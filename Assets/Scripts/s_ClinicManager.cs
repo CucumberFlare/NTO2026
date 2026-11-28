@@ -157,7 +157,7 @@ public class s_ClinicManager : MonoBehaviour
             eventsPanel.SetActive(true);
             if (eventsText != null)
             {
-                eventsText.text = dailyCuredCount + "/" + dailyTotalCount;
+                eventsText.text = "Количетсво вылеченных пациентов: " + dailyCuredCount + "/" + dailyTotalCount;
             }
         }
 
@@ -200,7 +200,7 @@ public class s_ClinicManager : MonoBehaviour
                     audioSource.PlayOneShot(currentPatient.SuccessSound);
                 }
 
-                StartCoroutine(NextPatientRoutine());
+                StartCoroutine(NextPatient());
             }
             else
             {
@@ -225,12 +225,12 @@ public class s_ClinicManager : MonoBehaviour
             {
                 canTreat = false;
                 dialogueText.text = currentPatient.failText;
-                StartCoroutine(NextPatientRoutine());
+                StartCoroutine(NextPatient());
             }
         }
     }
 
-    private IEnumerator NextPatientRoutine()
+    private IEnumerator NextPatient()
     {
         yield return new WaitForSeconds(2.5f);
 
